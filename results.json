@@ -1,91 +1,127 @@
 {
   "raw_rows": 541909,
   "clean_rows": 397884,
-  "removed_rows": 144025,
   "total_customers": 4338,
   "countries": 37,
   "total_revenue": 8911407.9,
   "date_start": "2010-12-01",
   "date_end": "2011-12-09",
+  "pareto_top_pct": 0.3,
+  "retention_month1": 20.6,
   "rfm_segments": {
     "At Risk": {
       "count": 504,
       "pct": 11.6,
-      "avg_recency": 207.0,
-      "avg_frequency": 1.0,
-      "avg_monetary": 258.0,
-      "total_revenue": 130159.0
+      "avg_recency": 207,
+      "avg_frequency": 1,
+      "avg_monetary": 258,
+      "total_revenue": 130159,
+      "revenue_share": 1.5
     },
     "Champions": {
       "count": 1679,
       "pct": 38.7,
-      "avg_recency": 26.0,
-      "avg_frequency": 8.0,
-      "avg_monetary": 4411.0,
-      "total_revenue": 7406560.0
+      "avg_recency": 26,
+      "avg_frequency": 8,
+      "avg_monetary": 4411,
+      "total_revenue": 7406560,
+      "revenue_share": 83.1
     },
     "Lost": {
       "count": 303,
       "pct": 7.0,
-      "avg_recency": 268.0,
-      "avg_frequency": 1.0,
-      "avg_monetary": 163.0,
-      "total_revenue": 49455.0
+      "avg_recency": 268,
+      "avg_frequency": 1,
+      "avg_monetary": 163,
+      "total_revenue": 49455,
+      "revenue_share": 0.6
     },
     "Loyal": {
       "count": 432,
       "pct": 10.0,
-      "avg_recency": 61.0,
-      "avg_frequency": 3.0,
-      "avg_monetary": 1136.0,
-      "total_revenue": 490916.0
+      "avg_recency": 61,
+      "avg_frequency": 3,
+      "avg_monetary": 1136,
+      "total_revenue": 490916,
+      "revenue_share": 5.5
     },
     "Need Attention": {
       "count": 484,
       "pct": 11.2,
-      "avg_recency": 135.0,
-      "avg_frequency": 1.0,
-      "avg_monetary": 372.0,
-      "total_revenue": 179993.0
+      "avg_recency": 135,
+      "avg_frequency": 1,
+      "avg_monetary": 372,
+      "total_revenue": 179993,
+      "revenue_share": 2.0
     },
     "Potential Loyalists": {
       "count": 432,
       "pct": 10.0,
-      "avg_recency": 78.0,
-      "avg_frequency": 2.0,
-      "avg_monetary": 738.0,
-      "total_revenue": 318619.0
+      "avg_recency": 78,
+      "avg_frequency": 2,
+      "avg_monetary": 738,
+      "total_revenue": 318619,
+      "revenue_share": 3.6
     },
     "Promising": {
       "count": 504,
       "pct": 11.6,
-      "avg_recency": 95.0,
-      "avg_frequency": 2.0,
-      "avg_monetary": 666.0,
-      "total_revenue": 335706.0
+      "avg_recency": 95,
+      "avg_frequency": 2,
+      "avg_monetary": 666,
+      "total_revenue": 335706,
+      "revenue_share": 3.8
     }
   },
   "kmeans_clusters": {
     "Churned / Lost": {
       "count": 1840,
       "pct": 42.4,
-      "avg_recency": 167.0,
-      "avg_frequency": 1.0,
-      "avg_monetary": 400.0
+      "avg_recency": 167,
+      "avg_frequency": 1,
+      "avg_monetary": 400
     },
     "Best Customers": {
       "count": 682,
       "pct": 15.7,
-      "avg_recency": 16.0,
-      "avg_frequency": 14.0,
-      "avg_monetary": 8895.0
+      "avg_recency": 16,
+      "avg_frequency": 14,
+      "avg_monetary": 8895
     },
     "Average Customers": {
       "count": 1816,
       "pct": 41.9,
-      "avg_recency": 46.0,
-      "avg_frequency": 4.0,
-      "avg_monetary": 1162.0
+      "avg_recency": 46,
+      "avg_frequency": 4,
+      "avg_monetary": 1162
+    }
+  },
+  "technique_comparison": {
+    "K-Means": {
+      "n_clusters": 3,
+      "silhouette": 0.3619,
+      "davies_bouldin": 1.0034,
+      "calinski_harabasz": 3380.16
+    },
+    "DBSCAN": {
+      "n_clusters": 2,
+      "silhouette": 0.3873,
+      "davies_bouldin": 0.9113,
+      "calinski_harabasz": 3291.47,
+      "noise_pct": 1.6
+    },
+    "Hierarchical": {
+      "n_clusters": 3,
+      "silhouette": 0.3139,
+      "davies_bouldin": 1.1256,
+      "calinski_harabasz": 2931.19
+    },
+    "GMM": {
+      "n_clusters": 3,
+      "silhouette": 0.3533,
+      "davies_bouldin": 0.9365,
+      "calinski_harabasz": 2412.12,
+      "bic": 9610.27
     }
   },
   "elbow_sse": {
