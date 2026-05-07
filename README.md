@@ -27,6 +27,44 @@ This project goes beyond basic clustering. It follows a **product analytics work
 
 ---
 
+## Understanding RFM: Feature Engineering vs Segmentation
+
+A critical distinction that most tutorials miss:
+
+```
+                    ┌─────────────────────────────────────┐
+                    │   RFM FEATURE ENGINEERING            │
+                    │   (transforms 541K invoice rows      │
+Raw Transactions ──>│    into 3 numbers per customer:      │
+  541K rows         │    Recency, Frequency, Monetary)     │
+                    │                                      │
+                    │   THIS IS THE PREREQUISITE FOR       │
+                    │   ALL METHODS BELOW                  │
+                    └───────────────┬──────────────────────┘
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │                               │
+             ┌──────▼──────┐               ┌───────▼───────┐
+             │ RFM SCORING │               │ ML CLUSTERING │
+             │ (rule-based)│               │ (data-driven) │
+             │             │               │               │
+             │ Quartiles   │               │ K-Means       │
+             │ + thresholds│               │ DBSCAN        │
+             │ = 7 segments│               │ Hierarchical  │
+             └─────────────┘               │ GMM           │
+                                           └───────────────┘
+```
+
+| Concept | What it is | Is it a clustering algorithm? |
+|---------|-----------|-------------------------------|
+| **RFM Features** (R, F, M) | Feature engineering that converts raw transactions into 3 metrics per customer | No — it's the **input** to clustering |
+| **RFM Scoring** (1-4 quartiles) | Rule-based segmentation using human-defined thresholds | No — it's an **alternative** to clustering |
+| **K-Means / DBSCAN / etc** | ML algorithms that find natural groupings in R, F, M space | Yes — these are the actual clustering algorithms |
+
+**We use both RFM Scoring and K-Means** to get named segments validated by statistical clusters.
+
+---
+
 ## We Tested 4 Algorithms. Here's What Won.
 
 <p align="center">

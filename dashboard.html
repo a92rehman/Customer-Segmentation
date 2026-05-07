@@ -3,239 +3,1102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Customer Segmentation - Product Analytics Dashboard</title>
+<title>E-Commerce Customer Segmentation Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--green:#2ecc71;--green-d:#27ae60;--blue:#3498db;--red:#e74c3c;--orange:#f39c12;--purple:#9b59b6;--teal:#1abc9c;--bg:#f0f4f8;--card:#ffffff;--text:#1e293b;--dim:#64748b;--border:#e2e8f0;--accent:#3b82f6}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-section{max-width:1200px;margin:0 auto;padding:3rem 1.5rem}
-.fade-in{opacity:0;transform:translateY(25px);transition:opacity .5s,transform .5s}.fade-in.v{opacity:1;transform:none}
-h2{font-size:1.8rem;font-weight:800;margin-bottom:.3rem}
-.sub{color:var(--dim);font-size:1rem;margin-bottom:2rem}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8fafc;--card:#ffffff;--text:#1e293b;--text-secondary:#64748b;--text-light:#94a3b8;
+  --green:#2ecc71;--green-light:#d5f5e3;--blue:#3498db;--blue-light:#d6eaf8;
+  --red:#e74c3c;--red-light:#fadbd8;--orange:#f39c12;--orange-light:#fdebd0;
+  --purple:#9b59b6;--purple-light:#e8daef;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 15px rgba(0,0,0,.1),0 4px 6px rgba(0,0,0,.05);
+  --radius:12px;--radius-lg:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+h3{font-size:1.1rem;font-weight:600}
+.section{padding:80px 0}
+.section-label{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.section-subtitle{color:var(--text-secondary);font-size:1.1rem;max-width:640px;margin-bottom:40px}
 
-/* Hero */
-.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3rem 1.5rem;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;position:relative}
-.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:.5rem}
-.hero .tagline{font-size:1.2rem;opacity:.85;margin-bottom:.5rem}
-.hero .desc{font-size:1rem;opacity:.7;max-width:650px;margin-bottom:2rem}
-.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center}
-.hero-stat{text-align:center}.hero-stat .val{font-size:2rem;font-weight:800}.hero-stat .lbl{font-size:.75rem;opacity:.7;text-transform:uppercase;letter-spacing:1px}
-.scroll-arrow{position:absolute;bottom:2rem;width:30px;height:50px;border:2px solid rgba(255,255,255,.5);border-radius:25px;cursor:pointer}
-.scroll-arrow::after{content:'';width:6px;height:6px;background:white;border-radius:50%;position:absolute;top:8px;left:50%;transform:translateX(-50%);animation:sd 2s infinite}
-@keyframes sd{0%{opacity:1;top:8px}100%{opacity:0;top:30px}}
+/* Animations */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fade-in-delay-1{transition-delay:.1s}
+.fade-in-delay-2{transition-delay:.2s}
+.fade-in-delay-3{transition-delay:.3s}
+.fade-in-delay-4{transition-delay:.4s}
+.fade-in-delay-5{transition-delay:.5s}
+.fade-in-delay-6{transition-delay:.6s}
 
-/* Cards & Grid */
-.card{background:var(--card);border-radius:16px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid var(--border);transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
-.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:1.5rem}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#f8fafc 0%,#e2e8f0 50%,#f1f5f9 100%);position:relative;padding:40px 24px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid #e2e8f0;border-radius:40px;padding:8px 20px;font-size:.85rem;font-weight:500;color:var(--text-secondary);margin-bottom:32px;box-shadow:var(--shadow)}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{margin-bottom:16px;background:linear-gradient(135deg,#1e293b 0%,#3498db 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .subtitle{font-size:clamp(1rem,2vw,1.4rem);color:var(--text-secondary);font-weight:400;margin-bottom:48px;max-width:600px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-bottom:60px}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:1.6rem;font-weight:700;color:var(--text)}
+.hero-stat .label{font-size:.8rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.05em}
+.scroll-hint{position:absolute;bottom:40px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-light);font-size:.8rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(8px)}60%{transform:translateY(4px)}}
+.scroll-arrow{width:24px;height:24px;border-right:2px solid var(--text-light);border-bottom:2px solid var(--text-light);transform:rotate(45deg)}
 
-/* KPI */
-.kpi{text-align:center;padding:1.5rem}.kpi .val{font-size:2.2rem;font-weight:800;color:var(--accent)}.kpi .lbl{font-size:.8rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:.2rem}
+/* KPI Cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.kpi-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid #f1f5f9;transition:transform .3s,box-shadow .3s}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.kpi-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:1.2rem}
+.kpi-value{font-size:2rem;font-weight:800;margin-bottom:4px}
+.kpi-label{font-size:.85rem;color:var(--text-secondary)}
 
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2rem 0;counter-reset:step}
-.step{text-align:center;padding:1.5rem;position:relative}
-.step-num{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--purple));color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto .8rem}
-.step h4{font-size:.95rem;margin-bottom:.3rem}.step p{font-size:.82rem;color:var(--dim)}
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow);border:1px solid #f1f5f9}
 
-/* Technique table */
-.tech-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
-.tech-table th{background:#f1f5f9;padding:.8rem 1rem;text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:var(--dim);font-weight:600}
-.tech-table td{padding:.8rem 1rem;border-top:1px solid var(--border);font-size:.9rem}
-.tech-table tr:hover td{background:#f8fafc}
-.winner{background:#f0fdf4!important;font-weight:600}
-.badge{display:inline-block;padding:.15rem .5rem;border-radius:4px;font-size:.75rem;font-weight:600}
-.badge-green{background:#dcfce7;color:#166534}.badge-red{background:#fef2f2;color:#991b1b}.badge-blue{background:#dbeafe;color:#1e40af}
-.badge-gold{background:#fef3c7;color:#92400e}
+/* Pipeline */
+.pipeline-svg{width:100%;max-width:1000px;margin:0 auto 40px;display:block}
+.pipeline-info{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.info-box{padding:24px;border-radius:var(--radius);border-left:4px solid}
+.info-box.yes{background:var(--green-light);border-color:var(--green)}
+.info-box.no{background:var(--red-light);border-color:var(--red)}
+.info-box h4{margin-bottom:8px;font-size:.95rem}
+.info-box p{font-size:.85rem;color:var(--text-secondary);line-height:1.6}
 
-/* Segment cards */
-.seg-card{border-left:4px solid;padding:1.5rem}
-.seg-card .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
-.seg-card h3{font-size:1rem;font-weight:700}
-.seg-card .pct{font-size:.8rem;font-weight:600;padding:.2rem .6rem;border-radius:12px}
-.seg-card .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.8rem 0}
-.seg-card .m{text-align:center}.seg-card .m .v{font-size:1rem;font-weight:700}.seg-card .m .l{font-size:.65rem;color:var(--dim);text-transform:uppercase}
-.seg-card .action{background:#f8fafc;border-radius:8px;padding:.6rem .8rem;font-size:.82rem;color:var(--dim);border-left:3px solid}
+/* Technique Comparison */
+.comparison-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:30px}
+.comparison-table th{background:#f8fafc;padding:14px 18px;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);border-bottom:2px solid #e2e8f0}
+.comparison-table td{padding:16px 18px;border-bottom:1px solid #f1f5f9;font-size:.9rem;vertical-align:middle}
+.comparison-table tr:last-child td{border-bottom:none}
+.comparison-table tr:hover td{background:#fafbfc}
+.metric-bar-wrap{display:flex;align-items:center;gap:10px}
+.metric-bar{height:8px;border-radius:4px;transition:width 1.2s ease}
+.metric-val{font-weight:600;font-size:.85rem;min-width:60px}
+.winner-badge{display:inline-flex;align-items:center;gap:4px;background:#fef9c3;color:#854d0e;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;margin-left:4px}
+.algo-name{font-weight:600;display:block;margin-bottom:4px}
+.algo-tag{font-size:.68rem;padding:2px 8px;border-radius:10px;font-weight:600}
+.tag-winner{background:var(--green-light);color:#1a7f37}
+.tag-runner{background:var(--blue-light);color:#1a56db}
+.tag-worst{background:var(--red-light);color:#b91c1c}
+.verdict-card{background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);border:2px solid var(--green);border-radius:var(--radius-lg);padding:36px;margin-top:20px}
+.verdict-card h3{font-size:1.3rem;margin-bottom:16px;color:#166534}
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.verdict-item{padding:16px;background:rgba(255,255,255,.7);border-radius:var(--radius);font-size:.88rem;line-height:1.6}
+.verdict-item strong{display:block;margin-bottom:4px}
+.verdict-item.win{border-left:3px solid var(--green)}
+.verdict-item.lose{border-left:3px solid var(--red)}
 
-/* Bar chart */
-.bar-row{display:flex;align-items:center;margin-bottom:.6rem}
-.bar-lbl{width:140px;font-size:.82rem;font-weight:500;text-align:right;padding-right:.8rem;flex-shrink:0}
-.bar-track{flex:1;height:28px;background:#f1f5f9;border-radius:6px;overflow:hidden;position:relative}
-.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:.6rem;font-size:.75rem;font-weight:600;color:white;transition:width 1.2s ease;width:0}
-.bar-fill.a{width:var(--w)}
+/* RFM Segments */
+.segment-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-bottom:40px}
+.segment-card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid #f1f5f9;border-top:4px solid;transition:transform .3s,box-shadow .3s}
+.segment-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.segment-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.segment-name{font-size:1.05rem;font-weight:700}
+.segment-pct{font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:12px}
+.segment-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.segment-stat .val{font-size:1.1rem;font-weight:700}
+.segment-stat .lbl{font-size:.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.03em}
+.segment-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid #f1f5f9}
+.segment-revenue{font-size:.85rem;color:var(--text-secondary)}
+.segment-revenue strong{color:var(--text)}
+.segment-action{font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:8px;white-space:nowrap}
 
-/* Verdict */
-.verdict{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid var(--green);border-radius:16px;padding:2rem;margin:2rem 0}
-.verdict h3{color:var(--green-d);font-size:1.3rem;margin-bottom:1rem}
+/* Cluster Cards */
+.cluster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.cluster-card{background:var(--card);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow);border:1px solid #f1f5f9;text-align:center;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.cluster-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.cluster-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.cluster-card.best::before{background:var(--green)}
+.cluster-card.avg::before{background:var(--blue)}
+.cluster-card.churn::before{background:var(--red)}
+.cluster-number{font-size:3rem;font-weight:900;opacity:.08;position:absolute;top:10px;right:20px}
+.cluster-name{font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.cluster-count{font-size:.85rem;color:var(--text-secondary);margin-bottom:20px}
+.cluster-metrics{display:flex;justify-content:center;gap:28px}
+.cluster-metric .val{font-size:1.3rem;font-weight:700}
+.cluster-metric .lbl{font-size:.72rem;color:var(--text-light);text-transform:uppercase}
 
-/* Flowchart */
-.flow-svg{width:100%;max-width:1100px;margin:0 auto;display:block}
+/* Analytics */
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.analytics-card{padding:24px}
+.analytics-card h3{margin-bottom:6px}
+.analytics-card .big-num{font-size:2.8rem;font-weight:800}
+.monthly-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.month-card{background:#f8fafc;border-radius:8px;padding:14px;text-align:center;transition:transform .2s}
+.month-card:hover{transform:scale(1.03)}
+.month-card .month{font-size:.75rem;color:var(--text-light);text-transform:uppercase;letter-spacing:.03em}
+.month-card .val{font-size:1.1rem;font-weight:700}
+
+/* Recommendations */
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.rec-card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-left:4px solid;transition:transform .3s,box-shadow .3s}
+.rec-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.rec-card h4{font-size:1rem;margin-bottom:8px}
+.rec-card p{font-size:.88rem;color:var(--text-secondary);line-height:1.6}
+.rec-card .impact{display:inline-block;margin-top:12px;font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:8px}
 
 /* Footer */
-footer{text-align:center;padding:2rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--border);max-width:1200px;margin:0 auto}
-footer a{color:var(--accent);text-decoration:none}
+footer{background:#1e293b;color:#94a3b8;padding:40px 0;text-align:center;font-size:.85rem}
+footer a{color:#60a5fa;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .tech{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+footer .tech span{background:rgba(255,255,255,.08);padding:4px 14px;border-radius:20px;font-size:.78rem}
 
-@media(max-width:768px){.hero h1{font-size:2rem}.bar-lbl{width:90px;font-size:.7rem}.hero-stats{gap:1rem}.seg-card .metrics{grid-template-columns:repeat(2,1fr)}}
+/* Bar chart */
+.bar-chart{display:flex;align-items:flex-end;gap:12px;height:220px;padding:20px 0;justify-content:center}
+.bar-group{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:120px}
+.bar{width:100%;border-radius:6px 6px 0 0;transition:height 1.2s ease;position:relative;min-height:4px}
+.bar-label{font-size:.65rem;color:var(--text-light);text-align:center;line-height:1.2;max-width:100px;word-wrap:break-word}
+.bar-value{font-size:.72rem;font-weight:700;position:absolute;top:-20px;left:50%;transform:translateX(-50%);white-space:nowrap}
+
+/* SVG chart */
+.svg-chart{width:100%;overflow:visible}
+
+@media(max-width:768px){
+  .pipeline-info,.verdict-grid,.analytics-grid{grid-template-columns:1fr}
+  .segment-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .comparison-table{font-size:.8rem;display:block;overflow-x:auto}
+  .comparison-table th,.comparison-table td{padding:10px 12px}
+  .bar-chart{gap:6px;height:180px}
+  .rec-grid{grid-template-columns:1fr}
+  .section{padding:60px 0}
+}
+@media(max-width:480px){
+  .container{padding:0 16px}
+  .hero-stats{flex-direction:column;gap:12px}
+  .cluster-metrics{flex-direction:column;gap:12px}
+}
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<div class="hero">
-<h1>Customer Segmentation</h1>
-<div class="tagline">A Product Analytics Case Study</div>
-<div class="desc">We analyzed 540K+ e-commerce transactions, tested 4 ML algorithms, and segmented 4,338 customers into actionable groups with statistical evidence for every decision.</div>
-<div class="hero-stats">
-<div class="hero-stat"><div class="val" data-target="397884">0</div><div class="lbl">Transactions</div></div>
-<div class="hero-stat"><div class="val" data-target="4338">0</div><div class="lbl">Customers</div></div>
-<div class="hero-stat"><div class="val" data-target="8.9" data-prefix="£" data-suffix="M">0</div><div class="lbl">Revenue</div></div>
-<div class="hero-stat"><div class="val" data-target="37">0</div><div class="lbl">Countries</div></div>
-</div>
-<div class="scroll-arrow" onclick="document.getElementById('pipeline').scrollIntoView({behavior:'smooth'})"></div>
-</div>
-
-<!-- PIPELINE -->
-<section id="pipeline">
-<div class="fade-in"><h2>The Analysis Pipeline</h2><p class="sub">From raw transactions to actionable customer segments in 6 steps</p></div>
-<div class="steps fade-in">
-<div class="step card"><div class="step-num">1</div><h4>Load & Clean</h4><p>541K rows filtered to 398K clean transactions. Remove cancellations, nulls, negatives.</p></div>
-<div class="step card"><div class="step-num">2</div><h4>Compute RFM</h4><p>Calculate Recency, Frequency, and Monetary value for each of 4,338 customers.</p></div>
-<div class="step card"><div class="step-num">3</div><h4>RFM Scoring</h4><p>Score 1-4 per metric, sum to RFM Score (3-12), assign 7 named segments.</p></div>
-<div class="step card"><div class="step-num">4</div><h4>Test 4 Algorithms</h4><p>Run K-Means, DBSCAN, Hierarchical, GMM. Compare with 3 statistical metrics.</p></div>
-<div class="step card"><div class="step-num">5</div><h4>Product Analytics</h4><p>Cohort retention, revenue concentration (Lorenz curve), CLV distribution.</p></div>
-<div class="step card"><div class="step-num">6</div><h4>Recommend Actions</h4><p>Map each segment to specific marketing strategies with revenue impact.</p></div>
-</div>
-
-<!-- Flowchart SVG -->
-<div class="fade-in" style="overflow-x:auto;margin:2rem 0">
-<svg viewBox="0 0 1100 200" class="flow-svg" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#94a3b8"/></marker></defs>
-<rect x="5" y="60" width="140" height="65" rx="10" fill="#3b82f6"/><text x="75" y="87" text-anchor="middle" fill="white" font-size="12" font-weight="700">Raw Data</text><text x="75" y="103" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="9">541,909 rows</text>
-<line x1="145" y1="92" x2="175" y2="92" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
-<rect x="175" y="60" width="140" height="65" rx="10" fill="#ef4444"/><text x="245" y="87" text-anchor="middle" fill="white" font-size="12" font-weight="700">Clean</text><text x="245" y="103" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="9">397,884 (4,338 users)</text>
-<line x1="315" y1="92" x2="345" y2="92" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
-<rect x="345" y="60" width="140" height="65" rx="10" fill="#f59e0b"/><text x="415" y="87" text-anchor="middle" fill="white" font-size="12" font-weight="700">Compute RFM</text><text x="415" y="103" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="9">R, F, M per customer</text>
-<line x1="485" y1="78" x2="525" y2="50" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
-<line x1="485" y1="108" x2="525" y2="135" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
-<rect x="525" y="20" width="160" height="55" rx="10" fill="#22c55e"/><text x="605" y="43" text-anchor="middle" fill="white" font-size="11" font-weight="700">RFM Scoring</text><text x="605" y="58" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="9">7 named segments</text>
-<rect x="525" y="110" width="160" height="55" rx="10" fill="#8b5cf6"/><text x="605" y="133" text-anchor="middle" fill="white" font-size="11" font-weight="700">4 ML Algorithms</text><text x="605" y="148" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="9">K-Means wins (evidence)</text>
-<line x1="685" y1="47" x2="720" y2="72" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
-<line x1="685" y1="137" x2="720" y2="110" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
-<rect x="720" y="60" width="160" height="65" rx="10" fill="#14b8a6"/><text x="800" y="87" text-anchor="middle" fill="white" font-size="12" font-weight="700">Validated Segments</text><text x="800" y="103" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="9">7 RFM + 3 ML clusters</text>
-<line x1="880" y1="92" x2="910" y2="92" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
-<rect x="910" y="60" width="170" height="65" rx="10" fill="white" stroke="#3b82f6" stroke-width="2"/><text x="995" y="87" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="700">Business Action</text><text x="995" y="103" text-anchor="middle" fill="#64748b" font-size="9">Per-segment marketing</text>
-</svg>
-</div>
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Product Analytics Case Study</div>
+  <h1>E-Commerce Customer<br>Segmentation</h1>
+  <p class="subtitle">Turning 541K raw transactions into actionable customer segments using RFM analysis, K-Means clustering, and 3 competing algorithms.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">541,909</div><div class="label">Raw Records</div></div>
+    <div class="hero-stat"><div class="num">4 Algorithms</div><div class="label">Tested</div></div>
+    <div class="hero-stat"><div class="num">7 Segments</div><div class="label">Discovered</div></div>
+    <div class="hero-stat"><div class="num">37 Countries</div><div class="label">Represented</div></div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
 </section>
 
-<!-- TECHNIQUE COMPARISON -->
-<section>
-<div class="fade-in"><h2>We Tested 4 Algorithms. Here's What Won.</h2><p class="sub">Every technique was evaluated on 3 standard clustering metrics using the same normalized RFM data</p></div>
-
-<div class="fade-in">
-<table class="tech-table">
-<thead><tr><th>Algorithm</th><th>Clusters</th><th>Silhouette Score</th><th>Davies-Bouldin</th><th>Calinski-Harabasz</th><th>Notes</th></tr></thead>
-<tbody>
-<tr class="winner"><td><strong>K-Means</strong> <span class="badge badge-gold">WINNER</span></td><td>3</td><td>0.3619</td><td>1.0034</td><td><strong>3,380</strong></td><td>Best overall balance</td></tr>
-<tr><td>DBSCAN</td><td>2</td><td><strong>0.3873</strong></td><td><strong>0.9113</strong></td><td>3,291</td><td>1.6% data lost as noise</td></tr>
-<tr><td>Hierarchical</td><td>3</td><td>0.3139</td><td>1.1256</td><td>2,931</td><td>Worst on all metrics</td></tr>
-<tr><td>GMM</td><td>3</td><td>0.3533</td><td>0.9365</td><td>2,412</td><td>Added complexity, no benefit</td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="verdict fade-in">
-<h3>The Verdict: K-Means Wins</h3>
-<div class="grid-2">
-<div>
-<p><strong>Why not DBSCAN?</strong> It scored highest on Silhouette and Davies-Bouldin, but found only <strong>2 clusters</strong> (too coarse for 7-level marketing segmentation) and classified <strong>1.6% of customers as noise</strong> (lost data).</p>
-<br>
-<p><strong>Why not Hierarchical?</strong> Performed worst on all 3 metrics. O(n&sup2;) memory makes it slow. Dendrograms are hard for business stakeholders to interpret.</p>
-</div>
-<div>
-<p><strong>Why not GMM?</strong> Competitive metrics but lowest Calinski-Harabasz (2,412 vs 3,380). Probabilistic soft assignments add complexity with no practical benefit here.</p>
-<br>
-<p><strong>Why K-Means?</strong> Highest Calinski-Harabasz (best-defined cluster boundaries), found <strong>3 meaningful clusters</strong>, zero data loss, fastest runtime, and most interpretable for marketing teams.</p>
-</div>
-</div>
-</div>
-
-<div class="fade-in" style="margin:2rem 0">
-<p style="text-align:center;color:var(--dim);font-size:.85rem"><strong>Metric explainer:</strong> Silhouette measures per-point cluster fit (higher=better). Davies-Bouldin measures cluster overlap (lower=better). Calinski-Harabasz measures between vs within cluster variance (higher=better).</p>
-</div>
+<!-- ====== KPI OVERVIEW ====== -->
+<section class="section" id="kpi">
+  <div class="container">
+    <div class="fade-in"><span class="section-label" style="background:var(--blue-light);color:var(--blue)">Overview</span></div>
+    <h2 class="fade-in">Key Performance Indicators</h2>
+    <p class="section-subtitle fade-in">After cleaning 541K raw records -- removing cancellations, missing customer IDs, and negative quantities -- we arrived at a robust analytical dataset.</p>
+    <div class="kpi-grid">
+      <div class="kpi-card fade-in fade-in-delay-1">
+        <div class="kpi-icon" style="background:var(--green-light);color:var(--green)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <div class="kpi-value counter" data-target="397884">0</div>
+        <div class="kpi-label">Clean Transactions</div>
+      </div>
+      <div class="kpi-card fade-in fade-in-delay-2">
+        <div class="kpi-icon" style="background:var(--blue-light);color:var(--blue)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="kpi-value counter" data-target="4338">0</div>
+        <div class="kpi-label">Unique Customers</div>
+      </div>
+      <div class="kpi-card fade-in fade-in-delay-3">
+        <div class="kpi-icon" style="background:var(--orange-light);color:var(--orange)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div class="kpi-value counter" data-target="8900000" data-format="currency">0</div>
+        <div class="kpi-label">Total Revenue</div>
+      </div>
+      <div class="kpi-card fade-in fade-in-delay-4">
+        <div class="kpi-icon" style="background:var(--purple-light);color:var(--purple)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div class="kpi-value counter" data-target="37">0</div>
+        <div class="kpi-label">Countries</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- RFM SEGMENTS -->
-<section>
-<div class="fade-in"><h2>7 Customer Segments (RFM Analysis)</h2><p class="sub">Each customer scored 1-4 on Recency, Frequency, and Monetary, then classified into actionable segments</p></div>
-
-<div class="fade-in" style="margin-bottom:2rem">
-<div class="bar-row"><div class="bar-lbl">Champions</div><div class="bar-track"><div class="bar-fill" style="background:var(--green);--w:90%">1,679 (38.7%) &mdash; 83.1% revenue</div></div></div>
-<div class="bar-row"><div class="bar-lbl">Promising</div><div class="bar-track"><div class="bar-fill" style="background:var(--orange);--w:48%">504 (11.6%)</div></div></div>
-<div class="bar-row"><div class="bar-lbl">At Risk</div><div class="bar-track"><div class="bar-fill" style="background:var(--red);--w:48%">504 (11.6%)</div></div></div>
-<div class="bar-row"><div class="bar-lbl">Need Attention</div><div class="bar-track"><div class="bar-fill" style="background:#e67e22;--w:45%">484 (11.2%)</div></div></div>
-<div class="bar-row"><div class="bar-lbl">Loyal</div><div class="bar-track"><div class="bar-fill" style="background:var(--green-d);--w:40%">432 (10.0%)</div></div></div>
-<div class="bar-row"><div class="bar-lbl">Potential Loyalists</div><div class="bar-track"><div class="bar-fill" style="background:var(--blue);--w:40%">432 (10.0%)</div></div></div>
-<div class="bar-row"><div class="bar-lbl">Lost</div><div class="bar-track"><div class="bar-fill" style="background:#95a5a6;--w:32%">303 (7.0%)</div></div></div>
-</div>
-
-<div class="grid-3 fade-in">
-<div class="seg-card card" style="border-color:var(--green)"><div class="head"><h3>Champions</h3><span class="pct" style="background:#dcfce7;color:#166534">38.7%</span></div><p style="color:var(--dim);font-size:.85rem">Best customers. Generate <strong>83.1%</strong> of all revenue.</p><div class="metrics"><div class="m"><div class="v" style="color:var(--green)">26d</div><div class="l">Recency</div></div><div class="m"><div class="v" style="color:var(--green)">8</div><div class="l">Orders</div></div><div class="m"><div class="v" style="color:var(--green)">&pound;4,411</div><div class="l">Avg Spend</div></div><div class="m"><div class="v" style="color:var(--green)">83.1%</div><div class="l">Revenue</div></div></div><div class="action" style="border-color:var(--green)">VIP program, early access, personal account manager</div></div>
-
-<div class="seg-card card" style="border-color:var(--green-d)"><div class="head"><h3>Loyal</h3><span class="pct" style="background:#dcfce7;color:#166534">10.0%</span></div><p style="color:var(--dim);font-size:.85rem">Consistent buyers with solid spending habits.</p><div class="metrics"><div class="m"><div class="v">61d</div><div class="l">Recency</div></div><div class="m"><div class="v">3</div><div class="l">Orders</div></div><div class="m"><div class="v">&pound;1,136</div><div class="l">Avg Spend</div></div><div class="m"><div class="v">5.5%</div><div class="l">Revenue</div></div></div><div class="action" style="border-color:var(--green-d)">Upsell premium products, referral programs</div></div>
-
-<div class="seg-card card" style="border-color:var(--blue)"><div class="head"><h3>Potential Loyalists</h3><span class="pct" style="background:#dbeafe;color:#1e40af">10.0%</span></div><p style="color:var(--dim);font-size:.85rem">Could become loyal with the right nudge.</p><div class="metrics"><div class="m"><div class="v">78d</div><div class="l">Recency</div></div><div class="m"><div class="v">2</div><div class="l">Orders</div></div><div class="m"><div class="v">&pound;738</div><div class="l">Avg Spend</div></div><div class="m"><div class="v">3.6%</div><div class="l">Revenue</div></div></div><div class="action" style="border-color:var(--blue)">Personalized recommendations, membership offers</div></div>
-
-<div class="seg-card card" style="border-color:var(--orange)"><div class="head"><h3>Promising</h3><span class="pct" style="background:#fef3c7;color:#92400e">11.6%</span></div><p style="color:var(--dim);font-size:.85rem">Average customers with positive signals.</p><div class="metrics"><div class="m"><div class="v">95d</div><div class="l">Recency</div></div><div class="m"><div class="v">2</div><div class="l">Orders</div></div><div class="m"><div class="v">&pound;666</div><div class="l">Avg Spend</div></div><div class="m"><div class="v">3.8%</div><div class="l">Revenue</div></div></div><div class="action" style="border-color:var(--orange)">Targeted email campaigns, free shipping</div></div>
-
-<div class="seg-card card" style="border-color:#e67e22"><div class="head"><h3>Need Attention</h3><span class="pct" style="background:#fef3c7;color:#92400e">11.2%</span></div><p style="color:var(--dim);font-size:.85rem">Once-good customers slipping away.</p><div class="metrics"><div class="m"><div class="v" style="color:#e67e22">135d</div><div class="l">Recency</div></div><div class="m"><div class="v">1</div><div class="l">Orders</div></div><div class="m"><div class="v">&pound;372</div><div class="l">Avg Spend</div></div><div class="m"><div class="v">2.0%</div><div class="l">Revenue</div></div></div><div class="action" style="border-color:#e67e22">"We miss you" emails, re-engagement offers</div></div>
-
-<div class="seg-card card" style="border-color:var(--red)"><div class="head"><h3>At Risk</h3><span class="pct" style="background:#fef2f2;color:#991b1b">11.6%</span></div><p style="color:var(--dim);font-size:.85rem">Haven't purchased in ~7 months. Act fast!</p><div class="metrics"><div class="m"><div class="v" style="color:var(--red)">207d</div><div class="l">Recency</div></div><div class="m"><div class="v">1</div><div class="l">Orders</div></div><div class="m"><div class="v">&pound;258</div><div class="l">Avg Spend</div></div><div class="m"><div class="v">1.5%</div><div class="l">Revenue</div></div></div><div class="action" style="border-color:var(--red)">Aggressive 25% discount, feedback survey</div></div>
-
-<div class="seg-card card" style="border-color:#95a5a6"><div class="head"><h3>Lost</h3><span class="pct" style="background:#f1f5f9;color:#475569">7.0%</span></div><p style="color:var(--dim);font-size:.85rem">Inactive 9+ months. Hard to win back.</p><div class="metrics"><div class="m"><div class="v" style="color:#95a5a6">268d</div><div class="l">Recency</div></div><div class="m"><div class="v">1</div><div class="l">Orders</div></div><div class="m"><div class="v">&pound;163</div><div class="l">Avg Spend</div></div><div class="m"><div class="v">0.6%</div><div class="l">Revenue</div></div></div><div class="action" style="border-color:#95a5a6">Minimal investment, quarterly reactivation only</div></div>
-</div>
+<!-- ====== ANALYSIS PIPELINE ====== -->
+<section class="section" style="background:#fff" id="pipeline">
+  <div class="container">
+    <div class="fade-in"><span class="section-label" style="background:var(--purple-light);color:var(--purple)">Methodology</span></div>
+    <h2 class="fade-in">Analysis Pipeline</h2>
+    <p class="section-subtitle fade-in">A systematic approach from raw transactional data to business-actionable customer segments.</p>
+    <div class="fade-in" style="overflow-x:auto;">
+      <svg class="pipeline-svg" viewBox="0 0 960 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/>
+          </marker>
+          <filter id="nodeGlow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000" flood-opacity=".06"/>
+          </filter>
+        </defs>
+        <!-- Node 1: Raw Data -->
+        <rect x="10" y="100" width="120" height="56" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" filter="url(#nodeGlow)"/>
+        <text x="70" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#1e293b">Raw Data</text>
+        <text x="70" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#64748b">541,909 rows</text>
+        <!-- Node 2: Clean Data -->
+        <rect x="175" y="100" width="120" height="56" rx="12" fill="#d5f5e3" stroke="#2ecc71" stroke-width="1.5" filter="url(#nodeGlow)"/>
+        <text x="235" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#166534">Clean Data</text>
+        <text x="235" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#166534">398K / 4,338</text>
+        <!-- Node 3: Compute RFM -->
+        <rect x="340" y="100" width="120" height="56" rx="12" fill="#d6eaf8" stroke="#3498db" stroke-width="1.5" filter="url(#nodeGlow)"/>
+        <text x="400" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#1a56db">Compute RFM</text>
+        <text x="400" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#1a56db">R, F, M scores</text>
+        <!-- Branch A: RFM Scoring -->
+        <rect x="515" y="35" width="140" height="56" rx="12" fill="#fdebd0" stroke="#f39c12" stroke-width="1.5" filter="url(#nodeGlow)"/>
+        <text x="585" y="59" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#7c4a00">RFM Scoring</text>
+        <text x="585" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#7c4a00">7 segments</text>
+        <!-- Branch B: ML Clustering -->
+        <rect x="515" y="165" width="140" height="56" rx="12" fill="#e8daef" stroke="#9b59b6" stroke-width="1.5" filter="url(#nodeGlow)"/>
+        <text x="585" y="189" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#6c3483">ML Clustering</text>
+        <text x="585" y="206" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6c3483">4 algorithms tested</text>
+        <!-- Node 4: Actionable Segments -->
+        <rect x="710" y="100" width="130" height="56" rx="12" fill="#d5f5e3" stroke="#2ecc71" stroke-width="1.5" filter="url(#nodeGlow)"/>
+        <text x="775" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#166534">Actionable</text>
+        <text x="775" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#166534">Segments</text>
+        <!-- Node 5: Business Action -->
+        <rect x="885" y="100" width="65" height="56" rx="12" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/>
+        <text x="917" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">Business</text>
+        <text x="917" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">Action</text>
+        <!-- Arrows -->
+        <path d="M130 128 L175 128" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+        <path d="M295 128 L340 128" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+        <path d="M460 118 Q480 118 480 98 L480 63 L515 63" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <path d="M460 138 Q480 138 480 158 L480 193 L515 193" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <path d="M655 63 Q690 63 690 93 L690 118 L710 118" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <path d="M655 193 Q690 193 690 163 L690 138 L710 138" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <path d="M840 128 L885 128" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+        <!-- Algorithm labels -->
+        <text x="520" y="240" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">K-Means</text>
+        <text x="520" y="254" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">DBSCAN</text>
+        <text x="600" y="240" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">Hierarchical</text>
+        <text x="600" y="254" font-family="Inter,sans-serif" font-size="9" fill="#94a3b8">GMM</text>
+      </svg>
+    </div>
+    <div class="pipeline-info fade-in">
+      <div class="info-box yes">
+        <h4>Why RFM + K-Means?</h4>
+        <p>RFM provides interpretable, business-aligned segments that marketing teams understand intuitively. K-Means validates these groupings with data-driven clusters. Together they cover both human-readable labels (Champions, At Risk) and statistically optimal partitions. K-Means achieved the highest Calinski-Harabasz score (3380) with clean 3-cluster separation, zero data loss, and instant interpretability.</p>
+      </div>
+      <div class="info-box no">
+        <h4>Why not DBSCAN / Hierarchical / Neural Nets?</h4>
+        <p>DBSCAN only found 2 clusters (too coarse for marketing) and discarded 1.6% of customers as noise -- unacceptable when every customer matters. Hierarchical clustering performed worst on all three evaluation metrics. GMM added BIC model selection complexity with no practical benefit. Neural approaches (autoencoders, etc.) are overkill for 4,338 customers and destroy the interpretability that makes segmentation actionable.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- K-MEANS CLUSTERS -->
-<section>
-<div class="fade-in"><h2>K-Means Validation (3 Clusters)</h2><p class="sub">The winning ML algorithm independently confirms our RFM segments</p></div>
-<div class="grid-3 fade-in">
-<div class="card kpi" style="border-top:4px solid var(--green)"><div class="val" style="color:var(--green)">682</div><div class="lbl">Best Customers (15.7%)</div><p style="margin-top:.5rem;font-size:.85rem;color:var(--dim)">16d recency, 14 orders, &pound;8,895 avg</p></div>
-<div class="card kpi" style="border-top:4px solid var(--blue)"><div class="val" style="color:var(--blue)">1,816</div><div class="lbl">Average Customers (41.9%)</div><p style="margin-top:.5rem;font-size:.85rem;color:var(--dim)">46d recency, 4 orders, &pound;1,162 avg</p></div>
-<div class="card kpi" style="border-top:4px solid var(--red)"><div class="val" style="color:var(--red)">1,840</div><div class="lbl">Churned / Lost (42.4%)</div><p style="margin-top:.5rem;font-size:.85rem;color:var(--dim)">167d recency, 1 order, &pound;400 avg</p></div>
-</div>
+<!-- ====== UNDERSTANDING RFM ====== -->
+<section class="section" id="rfm-explained">
+  <div class="container">
+    <div class="fade-in"><span class="section-label" style="background:var(--blue-light);color:var(--blue)">Core Concept</span></div>
+    <h2 class="fade-in">Understanding RFM: The Foundation of Everything</h2>
+    <p class="section-subtitle fade-in">RFM is <strong>not</strong> a clustering algorithm. It plays two distinct roles in this project, and understanding the difference is key.</p>
+
+    <!-- Two roles of RFM -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px" class="fade-in">
+      <div class="card" style="border-top:4px solid var(--blue)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div style="width:36px;height:36px;border-radius:8px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue)">1</div>
+          <h3 style="margin:0">RFM as Feature Engineering</h3>
+        </div>
+        <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.7;margin-bottom:12px">
+          RFM transforms <strong>raw transaction logs</strong> (541K rows of invoices) into <strong>3 meaningful features per customer</strong>:
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+          <div style="background:#f0fdf4;border-radius:8px;padding:10px;text-align:center">
+            <div style="font-weight:700;color:#166534;font-size:.95rem">R</div>
+            <div style="font-size:.75rem;color:#166534">Recency</div>
+            <div style="font-size:.7rem;color:var(--text-secondary);margin-top:4px">Days since last purchase</div>
+          </div>
+          <div style="background:var(--blue-light);border-radius:8px;padding:10px;text-align:center">
+            <div style="font-weight:700;color:#1a56db;font-size:.95rem">F</div>
+            <div style="font-size:.75rem;color:#1a56db">Frequency</div>
+            <div style="font-size:.7rem;color:var(--text-secondary);margin-top:4px">Total number of orders</div>
+          </div>
+          <div style="background:var(--orange-light);border-radius:8px;padding:10px;text-align:center">
+            <div style="font-weight:700;color:#7c4a00;font-size:.95rem">M</div>
+            <div style="font-size:.75rem;color:#7c4a00">Monetary</div>
+            <div style="font-size:.7rem;color:var(--text-secondary);margin-top:4px">Total amount spent</div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--text-secondary);background:#f8fafc;border-radius:8px;padding:10px;border-left:3px solid var(--blue)">
+          <strong>This step is the prerequisite for ALL clustering algorithms.</strong> K-Means, DBSCAN, Hierarchical, and GMM all operate on these same 3 RFM features. Without RFM, we'd have no meaningful input for any algorithm.
+        </p>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--orange)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div style="width:36px;height:36px;border-radius:8px;background:var(--orange-light);display:flex;align-items:center;justify-content:center;font-weight:800;color:#7c4a00">2</div>
+          <h3 style="margin:0">RFM as Rule-Based Segmentation</h3>
+        </div>
+        <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.7;margin-bottom:12px">
+          RFM Scoring is a <strong>segmentation method</strong> that uses human-defined thresholds (quartiles) to assign each customer a score of 1-4 on each dimension, then maps totals to named segments.
+        </p>
+        <div style="background:#f8fafc;border-radius:8px;padding:12px;margin-bottom:12px">
+          <div style="font-size:.8rem;font-family:monospace;color:var(--text-secondary);line-height:1.8">
+            Customer 17850: R=4, F=4, M=4 &rarr; Score=12 &rarr; <strong style="color:var(--green)">Champion</strong><br>
+            Customer 15100: R=1, F=1, M=2 &rarr; Score=4 &rarr; <strong style="color:var(--red)">At Risk</strong>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--text-secondary);background:#fff7ed;border-radius:8px;padding:10px;border-left:3px solid var(--orange)">
+          <strong>This is an ALTERNATIVE to ML clustering, not a prerequisite.</strong> You could skip RFM scoring entirely and go straight from RFM features to K-Means. We use both to get named segments (from rules) validated by statistical clusters (from ML).
+        </p>
+      </div>
+    </div>
+
+    <!-- How they connect - visual -->
+    <div class="card fade-in" style="padding:28px;background:linear-gradient(135deg,#f0f9ff,#f8fafc)">
+      <h3 style="margin-bottom:16px;text-align:center">How RFM Connects to Everything</h3>
+      <svg viewBox="0 0 900 180" style="width:100%;max-width:900px;margin:0 auto;display:block" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ar2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#94a3b8"/></marker></defs>
+        <!-- Raw Data -->
+        <rect x="10" y="60" width="130" height="50" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="75" y="82" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#1e293b">Raw Transactions</text>
+        <text x="75" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748b">541K invoice rows</text>
+        <!-- Arrow -->
+        <path d="M140 85 L175 85" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar2)"/>
+        <!-- RFM Feature Engineering (THE FOUNDATION) -->
+        <rect x="175" y="45" width="170" height="80" rx="12" fill="#dbeafe" stroke="#3498db" stroke-width="2"/>
+        <text x="260" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#1e40af">RFM Features</text>
+        <text x="260" y="85" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#1e40af">(Feature Engineering)</text>
+        <text x="260" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#3b82f6">R, F, M per customer</text>
+        <text x="260" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#1e40af">PREREQUISITE FOR ALL</text>
+        <!-- Arrow splits -->
+        <path d="M345 72 Q375 72 375 45 L420 45" stroke="#f39c12" stroke-width="2" marker-end="url(#ar2)" fill="none"/>
+        <path d="M345 98 Q375 98 375 125 L420 125" stroke="#9b59b6" stroke-width="2" marker-end="url(#ar2)" fill="none"/>
+        <!-- RFM Scoring (rule-based) -->
+        <rect x="420" y="20" width="170" height="50" rx="10" fill="#fef3c7" stroke="#f39c12" stroke-width="1.5"/>
+        <text x="505" y="42" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#854d0e">RFM Scoring (Rules)</text>
+        <text x="505" y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#92400e">Quartiles &rarr; 7 segments</text>
+        <!-- ML Clustering -->
+        <rect x="420" y="100" width="170" height="50" rx="10" fill="#e8daef" stroke="#9b59b6" stroke-width="1.5"/>
+        <text x="505" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#6c3483">ML Clustering</text>
+        <text x="505" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6c3483">K-Means &rarr; 3 clusters</text>
+        <!-- Arrows to result -->
+        <path d="M590 45 Q620 45 620 65 L660 65" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar2)" fill="none"/>
+        <path d="M590 125 Q620 125 620 105 L660 105" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar2)" fill="none"/>
+        <!-- Result -->
+        <rect x="660" y="55" width="140" height="60" rx="10" fill="#d5f5e3" stroke="#2ecc71" stroke-width="1.5"/>
+        <text x="730" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#166534">Validated Segments</text>
+        <text x="730" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#166534">Rules + ML agree</text>
+        <!-- Arrow to action -->
+        <path d="M800 85 L835 85" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar2)"/>
+        <rect x="835" y="65" width="55" height="40" rx="8" fill="#1e293b"/>
+        <text x="863" y="82" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="white">Action</text>
+        <text x="863" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">Plan</text>
+        <!-- Labels -->
+        <text x="395" y="14" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#f39c12">Alternative A (rule-based)</text>
+        <text x="395" y="165" font-family="Inter,sans-serif" font-size="8" font-weight="600" fill="#9b59b6">Alternative B (data-driven)</text>
+      </svg>
+      <p style="text-align:center;font-size:.82rem;color:var(--text-secondary);margin-top:12px"><strong>Key takeaway:</strong> RFM feature engineering feeds BOTH methods. RFM scoring and ML clustering are two parallel segmentation approaches operating on the same features.</p>
+    </div>
+
+    <!-- Common misconceptions -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px" class="fade-in">
+      <div style="background:var(--red-light);border-radius:var(--radius);padding:16px;border-left:4px solid var(--red)">
+        <h4 style="color:#922b21;font-size:.88rem;margin-bottom:6px">Common Misconception</h4>
+        <p style="font-size:.82rem;color:var(--text-secondary)">"RFM is a type of clustering algorithm like K-Means."</p>
+        <p style="font-size:.82rem;color:#922b21;margin-top:6px;font-weight:600">Wrong. RFM is feature engineering + rule-based scoring. It uses no distance metrics, no optimization, no iterative convergence.</p>
+      </div>
+      <div style="background:var(--green-light);border-radius:var(--radius);padding:16px;border-left:4px solid var(--green)">
+        <h4 style="color:#166534;font-size:.88rem;margin-bottom:6px">The Correct View</h4>
+        <p style="font-size:.82rem;color:var(--text-secondary)">"RFM creates the features. Scoring segments them by rules. K-Means segments them by data."</p>
+        <p style="font-size:.82rem;color:#166534;margin-top:6px;font-weight:600">Both use the same R, F, M input. They're parallel approaches that validate each other.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- PRODUCT ANALYTICS -->
-<section>
-<div class="fade-in"><h2>Product Analytics Insights</h2><p class="sub">Beyond segmentation: retention, revenue concentration, and lifecycle metrics</p></div>
-<div class="grid-3 fade-in">
-<div class="card kpi"><div class="val" style="color:var(--orange)">20.6%</div><div class="lbl">Month-1 Retention</div><p style="margin-top:.5rem;font-size:.82rem;color:var(--dim)">Only 1 in 5 first-time buyers returns next month</p></div>
-<div class="card kpi"><div class="val" style="color:var(--red)">80/20</div><div class="lbl">Revenue Concentration</div><p style="margin-top:.5rem;font-size:.82rem;color:var(--dim)">Top ~20% of customers generate ~80% of revenue</p></div>
-<div class="card kpi"><div class="val" style="color:var(--green)">83.1%</div><div class="lbl">Champions Revenue Share</div><p style="margin-top:.5rem;font-size:.82rem;color:var(--dim)">38.7% of customers drive 83.1% of all revenue</p></div>
-</div>
+<!-- ====== TECHNIQUE COMPARISON ====== -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="fade-in"><span class="section-label" style="background:var(--orange-light);color:#854d0e">Head-to-Head</span></div>
+    <h2 class="fade-in">We Tested 4 Algorithms. Here's What Won.</h2>
+    <p class="section-subtitle fade-in">Every algorithm was evaluated on three standard clustering metrics using the same standardized RFM features.</p>
+
+    <div class="card fade-in" style="padding:0;overflow:hidden">
+      <table class="comparison-table" id="compTable">
+        <thead>
+          <tr>
+            <th style="min-width:140px">Algorithm</th>
+            <th>Silhouette Score <span style="font-weight:400;text-transform:none;font-size:.7rem">(higher=better)</span></th>
+            <th>Davies-Bouldin <span style="font-weight:400;text-transform:none;font-size:.7rem">(lower=better)</span></th>
+            <th>Calinski-Harabasz <span style="font-weight:400;text-transform:none;font-size:.7rem">(higher=better)</span></th>
+            <th style="width:90px">Clusters</th>
+            <th style="width:90px">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- K-Means -->
+          <tr>
+            <td>
+              <span class="algo-name">K-Means</span>
+              <span class="algo-tag tag-winner">WINNER</span>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="93" style="width:0;background:var(--green)"></div></div>
+                <span class="metric-val">0.3619</span>
+              </div>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="72" style="width:0;background:var(--orange)"></div></div>
+                <span class="metric-val">1.0034</span>
+              </div>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="100" style="width:0;background:var(--green)"></div></div>
+                <span class="metric-val">3380<span class="winner-badge">Best</span></span>
+              </div>
+            </td>
+            <td style="text-align:center;font-weight:700;font-size:1.1rem;color:var(--green)">3</td>
+            <td style="font-size:.78rem;color:var(--text-secondary)">No data loss</td>
+          </tr>
+          <!-- DBSCAN -->
+          <tr>
+            <td>
+              <span class="algo-name">DBSCAN</span>
+              <span class="algo-tag tag-runner">Runner-up</span>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="100" style="width:0;background:var(--green)"></div></div>
+                <span class="metric-val">0.3873<span class="winner-badge">Best</span></span>
+              </div>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="55" style="width:0;background:var(--green)"></div></div>
+                <span class="metric-val">0.9113<span class="winner-badge">Best</span></span>
+              </div>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="97" style="width:0;background:var(--blue)"></div></div>
+                <span class="metric-val">3291</span>
+              </div>
+            </td>
+            <td style="text-align:center;font-weight:700;font-size:1.1rem;color:var(--orange)">2</td>
+            <td style="font-size:.78rem;color:var(--red);font-weight:600">1.6% noise</td>
+          </tr>
+          <!-- Hierarchical -->
+          <tr>
+            <td>
+              <span class="algo-name">Hierarchical</span>
+              <span class="algo-tag tag-worst">Weakest</span>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="81" style="width:0;background:var(--red)"></div></div>
+                <span class="metric-val">0.3139</span>
+              </div>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="85" style="width:0;background:var(--red)"></div></div>
+                <span class="metric-val">1.1256</span>
+              </div>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="87" style="width:0;background:var(--red)"></div></div>
+                <span class="metric-val">2931</span>
+              </div>
+            </td>
+            <td style="text-align:center;font-weight:700;font-size:1.1rem">3</td>
+            <td style="font-size:.78rem;color:var(--text-secondary)">Slowest</td>
+          </tr>
+          <!-- GMM -->
+          <tr>
+            <td>
+              <span class="algo-name">GMM</span>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="91" style="width:0;background:var(--blue)"></div></div>
+                <span class="metric-val">0.3533</span>
+              </div>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="58" style="width:0;background:var(--blue)"></div></div>
+                <span class="metric-val">0.9365</span>
+              </div>
+            </td>
+            <td>
+              <div class="metric-bar-wrap">
+                <div style="flex:1;background:#f1f5f9;border-radius:4px;overflow:hidden"><div class="metric-bar" data-width="71" style="width:0;background:var(--orange)"></div></div>
+                <span class="metric-val">2412</span>
+              </div>
+            </td>
+            <td style="text-align:center;font-weight:700;font-size:1.1rem">3</td>
+            <td style="font-size:.78rem;color:var(--text-secondary)">BIC complex</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- VERDICT -->
+    <div class="verdict-card fade-in">
+      <h3>THE VERDICT: K-Means Wins</h3>
+      <p style="color:#166534;font-size:.95rem;margin-bottom:8px">While DBSCAN scored best on two individual metrics, practical trade-offs made K-Means the clear production choice.</p>
+      <div class="verdict-grid">
+        <div class="verdict-item win">
+          <strong style="color:#166534">K-Means (Selected)</strong>
+          Highest Calinski-Harabasz (3380) -- the best measure of dense, well-separated clusters. Found 3 meaningful clusters with zero data loss. Fastest runtime. Results are instantly interpretable: Best / Average / Churned.
+        </div>
+        <div class="verdict-item lose">
+          <strong style="color:#b91c1c">DBSCAN (Rejected)</strong>
+          Best Silhouette (0.387) and Davies-Bouldin (0.911), but only found 2 clusters -- too coarse for actionable marketing segmentation. Lost 1.6% of customers as "noise," which is unacceptable when every customer matters.
+        </div>
+        <div class="verdict-item lose">
+          <strong style="color:#b91c1c">Hierarchical (Rejected)</strong>
+          Worst performance on all three metrics: lowest Silhouette (0.314), highest Davies-Bouldin (1.126), lowest Calinski-Harabasz (2931). Also the slowest algorithm with O(n^2) memory. No advantage over K-Means.
+        </div>
+        <div class="verdict-item lose">
+          <strong style="color:#b91c1c">GMM (Rejected)</strong>
+          Competitive metrics overall, but added BIC-based model selection complexity with no practical gain. Lowest Calinski-Harabasz (2412). Probabilistic cluster assignments add interpretive overhead the business team does not need.
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ====== RFM SEGMENTS ====== -->
+<section class="section" style="background:#fff" id="rfm">
+  <div class="container">
+    <div class="fade-in"><span class="section-label" style="background:var(--green-light);color:#166534">RFM Analysis</span></div>
+    <h2 class="fade-in">7 Customer Segments Discovered</h2>
+    <p class="section-subtitle fade-in">Each customer was scored on Recency (days since last purchase), Frequency (total orders), and Monetary value (total spend), then mapped to one of seven behavioral segments.</p>
+
+    <div class="segment-grid">
+      <!-- Champions -->
+      <div class="segment-card fade-in" style="border-top-color:var(--green)">
+        <div class="segment-header">
+          <span class="segment-name">Champions</span>
+          <span class="segment-pct" style="background:var(--green-light);color:#166534">38.7%</span>
+        </div>
+        <div class="segment-stats">
+          <div class="segment-stat"><div class="val">26d</div><div class="lbl">Recency</div></div>
+          <div class="segment-stat"><div class="val">8</div><div class="lbl">Frequency</div></div>
+          <div class="segment-stat"><div class="val">&pound;4,411</div><div class="lbl">Monetary</div></div>
+        </div>
+        <div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">1,679 customers</div>
+        <div class="segment-footer">
+          <div class="segment-revenue">Revenue share: <strong>83.1%</strong></div>
+          <span class="segment-action" style="background:var(--green-light);color:#166534">VIP Program</span>
+        </div>
+      </div>
+      <!-- Loyal -->
+      <div class="segment-card fade-in fade-in-delay-1" style="border-top-color:var(--blue)">
+        <div class="segment-header">
+          <span class="segment-name">Loyal Customers</span>
+          <span class="segment-pct" style="background:var(--blue-light);color:#1a56db">10.0%</span>
+        </div>
+        <div class="segment-stats">
+          <div class="segment-stat"><div class="val">61d</div><div class="lbl">Recency</div></div>
+          <div class="segment-stat"><div class="val">3</div><div class="lbl">Frequency</div></div>
+          <div class="segment-stat"><div class="val">&pound;1,136</div><div class="lbl">Monetary</div></div>
+        </div>
+        <div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">432 customers</div>
+        <div class="segment-footer">
+          <div class="segment-revenue">Revenue share: <strong>5.5%</strong></div>
+          <span class="segment-action" style="background:var(--blue-light);color:#1a56db">Upsell</span>
+        </div>
+      </div>
+      <!-- Potential Loyalists -->
+      <div class="segment-card fade-in fade-in-delay-2" style="border-top-color:#1abc9c">
+        <div class="segment-header">
+          <span class="segment-name">Potential Loyalists</span>
+          <span class="segment-pct" style="background:#d1f2eb;color:#0e6655">10.0%</span>
+        </div>
+        <div class="segment-stats">
+          <div class="segment-stat"><div class="val">78d</div><div class="lbl">Recency</div></div>
+          <div class="segment-stat"><div class="val">2</div><div class="lbl">Frequency</div></div>
+          <div class="segment-stat"><div class="val">&pound;738</div><div class="lbl">Monetary</div></div>
+        </div>
+        <div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">432 customers</div>
+        <div class="segment-footer">
+          <div class="segment-revenue">Revenue share: <strong>3.6%</strong></div>
+          <span class="segment-action" style="background:#d1f2eb;color:#0e6655">Nurture</span>
+        </div>
+      </div>
+      <!-- Promising -->
+      <div class="segment-card fade-in fade-in-delay-3" style="border-top-color:var(--orange)">
+        <div class="segment-header">
+          <span class="segment-name">Promising</span>
+          <span class="segment-pct" style="background:var(--orange-light);color:#7c4a00">11.6%</span>
+        </div>
+        <div class="segment-stats">
+          <div class="segment-stat"><div class="val">95d</div><div class="lbl">Recency</div></div>
+          <div class="segment-stat"><div class="val">2</div><div class="lbl">Frequency</div></div>
+          <div class="segment-stat"><div class="val">&pound;666</div><div class="lbl">Monetary</div></div>
+        </div>
+        <div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">504 customers</div>
+        <div class="segment-footer">
+          <div class="segment-revenue">Revenue share: <strong>3.8%</strong></div>
+          <span class="segment-action" style="background:var(--orange-light);color:#7c4a00">Email Campaigns</span>
+        </div>
+      </div>
+      <!-- Need Attention -->
+      <div class="segment-card fade-in fade-in-delay-4" style="border-top-color:var(--purple)">
+        <div class="segment-header">
+          <span class="segment-name">Need Attention</span>
+          <span class="segment-pct" style="background:var(--purple-light);color:#6c3483">11.2%</span>
+        </div>
+        <div class="segment-stats">
+          <div class="segment-stat"><div class="val">135d</div><div class="lbl">Recency</div></div>
+          <div class="segment-stat"><div class="val">1</div><div class="lbl">Frequency</div></div>
+          <div class="segment-stat"><div class="val">&pound;372</div><div class="lbl">Monetary</div></div>
+        </div>
+        <div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">484 customers</div>
+        <div class="segment-footer">
+          <div class="segment-revenue">Revenue share: <strong>2.0%</strong></div>
+          <span class="segment-action" style="background:var(--purple-light);color:#6c3483">Re-engage</span>
+        </div>
+      </div>
+      <!-- At Risk -->
+      <div class="segment-card fade-in fade-in-delay-5" style="border-top-color:var(--red)">
+        <div class="segment-header">
+          <span class="segment-name">At Risk</span>
+          <span class="segment-pct" style="background:var(--red-light);color:#922b21">11.6%</span>
+        </div>
+        <div class="segment-stats">
+          <div class="segment-stat"><div class="val">207d</div><div class="lbl">Recency</div></div>
+          <div class="segment-stat"><div class="val">1</div><div class="lbl">Frequency</div></div>
+          <div class="segment-stat"><div class="val">&pound;258</div><div class="lbl">Monetary</div></div>
+        </div>
+        <div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">504 customers</div>
+        <div class="segment-footer">
+          <div class="segment-revenue">Revenue share: <strong>1.5%</strong></div>
+          <span class="segment-action" style="background:var(--red-light);color:#922b21">Win Back</span>
+        </div>
+      </div>
+      <!-- Lost -->
+      <div class="segment-card fade-in fade-in-delay-6" style="border-top-color:#7f8c8d">
+        <div class="segment-header">
+          <span class="segment-name">Lost</span>
+          <span class="segment-pct" style="background:#eaecee;color:#5d6d7e">7.0%</span>
+        </div>
+        <div class="segment-stats">
+          <div class="segment-stat"><div class="val">268d</div><div class="lbl">Recency</div></div>
+          <div class="segment-stat"><div class="val">1</div><div class="lbl">Frequency</div></div>
+          <div class="segment-stat"><div class="val">&pound;163</div><div class="lbl">Monetary</div></div>
+        </div>
+        <div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">303 customers</div>
+        <div class="segment-footer">
+          <div class="segment-revenue">Revenue share: <strong>0.6%</strong></div>
+          <span class="segment-action" style="background:#eaecee;color:#5d6d7e">Minimal Invest</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RFM Bar Chart -->
+    <div class="card fade-in" style="margin-top:10px">
+      <h3 style="margin-bottom:4px">Segment Distribution</h3>
+      <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:16px">Customer count per RFM segment</p>
+      <div class="bar-chart" id="rfmChart">
+        <div class="bar-group"><div class="bar" data-height="100" style="height:0;background:var(--green)"><span class="bar-value">1,679</span></div><div class="bar-label">Champions</div></div>
+        <div class="bar-group"><div class="bar" data-height="30" style="height:0;background:var(--blue)"><span class="bar-value">432</span></div><div class="bar-label">Loyal</div></div>
+        <div class="bar-group"><div class="bar" data-height="30" style="height:0;background:#1abc9c"><span class="bar-value">432</span></div><div class="bar-label">Potential Loyal</div></div>
+        <div class="bar-group"><div class="bar" data-height="35" style="height:0;background:var(--orange)"><span class="bar-value">504</span></div><div class="bar-label">Promising</div></div>
+        <div class="bar-group"><div class="bar" data-height="33" style="height:0;background:var(--purple)"><span class="bar-value">484</span></div><div class="bar-label">Need Attn</div></div>
+        <div class="bar-group"><div class="bar" data-height="35" style="height:0;background:var(--red)"><span class="bar-value">504</span></div><div class="bar-label">At Risk</div></div>
+        <div class="bar-group"><div class="bar" data-height="21" style="height:0;background:#7f8c8d"><span class="bar-value">303</span></div><div class="bar-label">Lost</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== K-MEANS CLUSTERS ====== -->
+<section class="section" id="clusters">
+  <div class="container">
+    <div class="fade-in"><span class="section-label" style="background:var(--blue-light);color:var(--blue)">K-Means Results</span></div>
+    <h2 class="fade-in">3 Data-Driven Clusters</h2>
+    <p class="section-subtitle fade-in">K-Means found three natural groupings that align remarkably well with the RFM segments, validating both approaches independently.</p>
+    <div class="cluster-grid">
+      <div class="cluster-card best fade-in">
+        <div class="cluster-number">1</div>
+        <div class="cluster-name" style="color:var(--green)">Best Customers</div>
+        <div class="cluster-count">682 customers (15.7%)</div>
+        <div class="cluster-metrics">
+          <div class="cluster-metric"><div class="val">16d</div><div class="lbl">Recency</div></div>
+          <div class="cluster-metric"><div class="val">14</div><div class="lbl">Frequency</div></div>
+          <div class="cluster-metric"><div class="val">&pound;8,895</div><div class="lbl">Monetary</div></div>
+        </div>
+      </div>
+      <div class="cluster-card avg fade-in fade-in-delay-1">
+        <div class="cluster-number">2</div>
+        <div class="cluster-name" style="color:var(--blue)">Average Customers</div>
+        <div class="cluster-count">1,816 customers (41.9%)</div>
+        <div class="cluster-metrics">
+          <div class="cluster-metric"><div class="val">46d</div><div class="lbl">Recency</div></div>
+          <div class="cluster-metric"><div class="val">4</div><div class="lbl">Frequency</div></div>
+          <div class="cluster-metric"><div class="val">&pound;1,162</div><div class="lbl">Monetary</div></div>
+        </div>
+      </div>
+      <div class="cluster-card churn fade-in fade-in-delay-2">
+        <div class="cluster-number">3</div>
+        <div class="cluster-name" style="color:var(--red)">Churned Customers</div>
+        <div class="cluster-count">1,840 customers (42.4%)</div>
+        <div class="cluster-metrics">
+          <div class="cluster-metric"><div class="val">167d</div><div class="lbl">Recency</div></div>
+          <div class="cluster-metric"><div class="val">1</div><div class="lbl">Frequency</div></div>
+          <div class="cluster-metric"><div class="val">&pound;400</div><div class="lbl">Monetary</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cluster stacked bars -->
+    <div class="card fade-in" style="margin-top:24px">
+      <h3 style="margin-bottom:16px">Cluster Comparison</h3>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <p style="font-size:.78rem;color:var(--text-light);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;font-weight:600">Share of Customers</p>
+          <div style="display:flex;height:32px;border-radius:8px;overflow:hidden;gap:2px">
+            <div style="width:15.7%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700">15.7%</div>
+            <div style="width:41.9%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700">41.9%</div>
+            <div style="width:42.4%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700">42.4%</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.72rem;color:var(--text-light)">
+            <span>Best</span><span>Average</span><span>Churned</span>
+          </div>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <p style="font-size:.78rem;color:var(--text-light);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;font-weight:600">Estimated Revenue Share</p>
+          <div style="display:flex;height:32px;border-radius:8px;overflow:hidden;gap:2px">
+            <div style="width:68%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700">~68%</div>
+            <div style="width:24%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700">~24%</div>
+            <div style="width:8%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700">~8%</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.72rem;color:var(--text-light)">
+            <span>Best</span><span>Average</span><span>Churned</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRODUCT ANALYTICS ====== -->
+<section class="section" style="background:#fff" id="analytics">
+  <div class="container">
+    <div class="fade-in"><span class="section-label" style="background:var(--orange-light);color:#854d0e">Product Analytics</span></div>
+    <h2 class="fade-in">Revenue &amp; Retention Insights</h2>
+    <p class="section-subtitle fade-in">The data reveals classic e-commerce patterns: extreme revenue concentration and steep early churn.</p>
+
+    <div class="analytics-grid">
+      <!-- Pareto -->
+      <div class="card analytics-card fade-in">
+        <h3>Revenue Concentration</h3>
+        <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">Top 20% of customers generate ~80% of revenue</p>
+        <div class="big-num" style="color:var(--green)">80 / 20</div>
+        <p style="font-size:.85rem;color:var(--text-secondary);margin-top:6px;margin-bottom:20px">The classic Pareto distribution holds</p>
+        <svg viewBox="0 0 400 165" class="svg-chart" id="paretoChart">
+          <line x1="45" y1="130" x2="390" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="45" y1="130" x2="45" y2="10" stroke="#e2e8f0" stroke-width="1"/>
+          <!-- Revenue bars per customer decile -->
+          <rect class="pareto-rect" data-h="118" x="55" y="130" width="30" height="0" rx="3" fill="var(--green)"/>
+          <rect class="pareto-rect" data-h="78" x="93" y="130" width="30" height="0" rx="3" fill="var(--green)"/>
+          <rect class="pareto-rect" data-h="52" x="131" y="130" width="30" height="0" rx="3" fill="#3498db"/>
+          <rect class="pareto-rect" data-h="40" x="169" y="130" width="30" height="0" rx="3" fill="#3498db"/>
+          <rect class="pareto-rect" data-h="30" x="207" y="130" width="30" height="0" rx="3" fill="#3498db"/>
+          <rect class="pareto-rect" data-h="22" x="245" y="130" width="30" height="0" rx="3" fill="var(--orange)"/>
+          <rect class="pareto-rect" data-h="16" x="283" y="130" width="30" height="0" rx="3" fill="var(--orange)"/>
+          <rect class="pareto-rect" data-h="10" x="321" y="130" width="30" height="0" rx="3" fill="var(--red)"/>
+          <rect class="pareto-rect" data-h="5" x="359" y="130" width="30" height="0" rx="3" fill="var(--red)"/>
+          <!-- Decile labels -->
+          <text x="70" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D1</text>
+          <text x="108" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D2</text>
+          <text x="146" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D3</text>
+          <text x="184" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D4</text>
+          <text x="222" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D5</text>
+          <text x="260" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D6</text>
+          <text x="298" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D7</text>
+          <text x="336" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D8</text>
+          <text x="374" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">D9</text>
+          <!-- 80% annotation -->
+          <line x1="45" y1="36" x2="125" y2="36" stroke="var(--green)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="132" y="40" font-family="Inter,sans-serif" font-size="8" fill="var(--green)" font-weight="600">~80% rev</text>
+          <!-- Top 20% bracket -->
+          <line x1="55" y1="155" x2="123" y2="155" stroke="var(--green)" stroke-width="2"/>
+          <text x="89" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="var(--green)" font-weight="600">Top 20%</text>
+          <text x="30" y="16" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#94a3b8">Rev</text>
+          <text x="30" y="134" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#94a3b8">0</text>
+        </svg>
+      </div>
+
+      <!-- Retention -->
+      <div class="card analytics-card fade-in fade-in-delay-1">
+        <h3>Customer Retention</h3>
+        <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px">Month-over-month cohort retention rate</p>
+        <div class="big-num" style="color:var(--red)">20.6%</div>
+        <p style="font-size:.85rem;color:var(--text-secondary);margin-top:6px;margin-bottom:20px">Month 1 retention -- steep initial drop</p>
+        <svg viewBox="0 0 400 170" class="svg-chart" id="retentionChart">
+          <defs>
+            <linearGradient id="retGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--red)" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="var(--red)" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <line x1="45" y1="140" x2="390" y2="140" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="45" y1="140" x2="45" y2="10" stroke="#e2e8f0" stroke-width="1"/>
+          <!-- Grid -->
+          <line x1="45" y1="108" x2="390" y2="108" stroke="#f1f5f9" stroke-width="1"/>
+          <line x1="45" y1="76" x2="390" y2="76" stroke="#f1f5f9" stroke-width="1"/>
+          <line x1="45" y1="44" x2="390" y2="44" stroke="#f1f5f9" stroke-width="1"/>
+          <!-- Y labels -->
+          <text x="38" y="144" text-anchor="end" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">0%</text>
+          <text x="38" y="112" text-anchor="end" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">25%</text>
+          <text x="38" y="80" text-anchor="end" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">50%</text>
+          <text x="38" y="48" text-anchor="end" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">75%</text>
+          <text x="38" y="16" text-anchor="end" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">100%</text>
+          <!-- Area -->
+          <polygon fill="url(#retGrad)" points="55,12 105,113 155,121 205,125 255,128 305,130 355,131 380,131.5 380,140 55,140"/>
+          <!-- Line -->
+          <polyline fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+            points="55,12 105,113 155,121 205,125 255,128 305,130 355,131 380,131.5"/>
+          <!-- Dots -->
+          <circle cx="55" cy="12" r="4" fill="var(--red)"/>
+          <circle cx="105" cy="113" r="4" fill="var(--red)"/>
+          <circle cx="155" cy="121" r="3" fill="var(--red)"/>
+          <circle cx="205" cy="125" r="3" fill="var(--red)"/>
+          <circle cx="255" cy="128" r="3" fill="var(--red)"/>
+          <circle cx="305" cy="130" r="3" fill="var(--red)"/>
+          <circle cx="355" cy="131" r="3" fill="var(--red)"/>
+          <!-- M1 annotation -->
+          <line x1="105" y1="113" x2="105" y2="96" stroke="var(--red)" stroke-width="1" stroke-dasharray="3,2"/>
+          <rect x="78" y="82" width="54" height="16" rx="4" fill="var(--red)"/>
+          <text x="105" y="93" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#fff" font-weight="700">20.6%</text>
+          <!-- X labels -->
+          <text x="55" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">M0</text>
+          <text x="105" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">M1</text>
+          <text x="155" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">M2</text>
+          <text x="205" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">M3</text>
+          <text x="255" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">M4</text>
+          <text x="305" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">M5</text>
+          <text x="355" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94a3b8">M6</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Monthly Metrics -->
+    <div class="card fade-in" style="margin-top:24px">
+      <h3>Monthly Revenue Trend</h3>
+      <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:16px">December 2010 through November 2011</p>
+      <div class="monthly-grid">
+        <div class="month-card"><div class="month">Dec 10</div><div class="val">&pound;748K</div></div>
+        <div class="month-card"><div class="month">Jan 11</div><div class="val">&pound;569K</div></div>
+        <div class="month-card"><div class="month">Feb 11</div><div class="val">&pound;498K</div></div>
+        <div class="month-card"><div class="month">Mar 11</div><div class="val">&pound;598K</div></div>
+        <div class="month-card"><div class="month">Apr 11</div><div class="val">&pound;493K</div></div>
+        <div class="month-card"><div class="month">May 11</div><div class="val">&pound;723K</div></div>
+        <div class="month-card"><div class="month">Jun 11</div><div class="val">&pound;691K</div></div>
+        <div class="month-card"><div class="month">Jul 11</div><div class="val">&pound;681K</div></div>
+        <div class="month-card"><div class="month">Aug 11</div><div class="val">&pound;682K</div></div>
+        <div class="month-card"><div class="month">Sep 11</div><div class="val" style="color:var(--blue)">&pound;1.02M</div></div>
+        <div class="month-card"><div class="month">Oct 11</div><div class="val" style="color:var(--blue)">&pound;1.07M</div></div>
+        <div class="month-card" style="background:var(--green-light);border:1px solid var(--green)"><div class="month" style="color:#166534">Nov 11</div><div class="val" style="color:#166534">&pound;1.16M</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BUSINESS RECOMMENDATIONS ====== -->
+<section class="section" id="recommendations">
+  <div class="container">
+    <div class="fade-in"><span class="section-label" style="background:var(--green-light);color:#166534">Action Plan</span></div>
+    <h2 class="fade-in">Business Recommendations</h2>
+    <p class="section-subtitle fade-in">Concrete, segment-specific strategies to maximize customer lifetime value and reduce churn.</p>
+
+    <div class="rec-grid">
+      <div class="rec-card fade-in" style="border-left-color:var(--green)">
+        <h4>Champions (38.7%, 83.1% of revenue)</h4>
+        <p>Launch a VIP loyalty program with early access to new products, free expedited shipping, and exclusive discounts. These 1,679 customers are the revenue backbone -- protect them at all costs. Assign dedicated account managers for top spenders.</p>
+        <span class="impact" style="background:var(--green-light);color:#166534">Highest Priority</span>
+      </div>
+      <div class="rec-card fade-in fade-in-delay-1" style="border-left-color:var(--blue)">
+        <h4>Loyal Customers (10%, 5.5% of revenue)</h4>
+        <p>Upsell and cross-sell with personalized product recommendations based on purchase history. Send curated bundles. Average order value of &pound;1,136 indicates willingness to spend -- nurture this with targeted campaigns.</p>
+        <span class="impact" style="background:var(--blue-light);color:#1a56db">High Impact</span>
+      </div>
+      <div class="rec-card fade-in fade-in-delay-2" style="border-left-color:#1abc9c">
+        <h4>Potential Loyalists (10%, 3.6% of revenue)</h4>
+        <p>These 432 customers ordered twice at decent value (&pound;738 avg). Deploy onboarding email sequences, product education content, and a "3rd order" incentive to push them into the Loyal segment.</p>
+        <span class="impact" style="background:#d1f2eb;color:#0e6655">Growth Opportunity</span>
+      </div>
+      <div class="rec-card fade-in fade-in-delay-3" style="border-left-color:var(--orange)">
+        <h4>Promising (11.6%, 3.8% of revenue)</h4>
+        <p>Automated email campaigns with time-limited offers. At 95 days recency with 2 orders, a well-timed nudge can convert them. A/B test discount percentages versus free shipping to find the optimal lever.</p>
+        <span class="impact" style="background:var(--orange-light);color:#7c4a00">Medium Impact</span>
+      </div>
+      <div class="rec-card fade-in fade-in-delay-4" style="border-left-color:var(--purple)">
+        <h4>Need Attention (11.2%, 2% of revenue)</h4>
+        <p>Re-engagement campaigns: "We miss you" emails, satisfaction surveys, and a win-back discount. At 135 days average recency with only 1 order, they are slipping -- act within 30 days or lose them.</p>
+        <span class="impact" style="background:var(--purple-light);color:#6c3483">Medium Impact</span>
+      </div>
+      <div class="rec-card fade-in fade-in-delay-5" style="border-left-color:var(--red)">
+        <h4>At Risk + Lost (18.6%, 2.1% of revenue)</h4>
+        <p>Last-chance email sequence with aggressive offers for At Risk (207d recency). For Lost (268d), run a final "come back" campaign, then reallocate budget to Champion retention. Do not throw good money after bad.</p>
+        <span class="impact" style="background:var(--red-light);color:#922b21">Low ROI -- Triage</span>
+      </div>
+    </div>
+
+    <!-- Key Insight callout -->
+    <div class="card fade-in" style="margin-top:30px;background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:2px solid var(--blue)">
+      <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+        <div style="min-width:44px;height:44px;border-radius:12px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div style="flex:1;min-width:260px">
+          <h3 style="color:#1e40af;margin-bottom:8px">The #1 Insight</h3>
+          <p style="font-size:.95rem;color:#334155;line-height:1.7">
+            <strong>83.1% of revenue comes from 38.7% of customers (Champions).</strong> This extreme concentration means a 5% improvement in Champion retention has roughly 16x more revenue impact than converting all Lost customers combined. The data is unambiguous: prioritize retention over acquisition.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
 <footer>
-<p>Built with Python, Pandas, Scikit-learn, Matplotlib, and Seaborn</p>
-<p style="margin-top:.3rem">Dataset: <a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank">UCI Online Retail Dataset</a> | <a href="https://github.com/a92rehman/Customer-Segmentation" target="_blank">View on GitHub</a></p>
+  <div class="container">
+    <p style="font-size:1.05rem;color:#e2e8f0;margin-bottom:4px;font-weight:600">E-Commerce Customer Segmentation</p>
+    <p>A product analytics case study</p>
+    <div class="tech" style="margin-top:16px">
+      <span>Python</span>
+      <span>Pandas</span>
+      <span>Scikit-learn</span>
+      <span>NumPy</span>
+      <span>Matplotlib</span>
+      <span>Seaborn</span>
+    </div>
+    <p style="margin-top:20px;font-size:.78rem">
+      Dataset: <a href="https://archive.ics.uci.edu/ml/datasets/Online+Retail+II" target="_blank">UCI Online Retail II</a> &mdash;
+      Chen, D. (2019). Online Retail II Data Set. UCI Machine Learning Repository.
+    </p>
+    <p style="margin-top:8px;font-size:.72rem;color:#64748b">Built with Python, Pandas, Scikit-learn. No external JS frameworks.</p>
+  </div>
 </footer>
 
 <script>
-const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('v');el.target.querySelectorAll('.bar-fill').forEach(b=>setTimeout(()=>b.classList.add('a'),200))}})},{threshold:.1});
-document.querySelectorAll('.fade-in').forEach(e=>obs.observe(e));
+(function(){
+  // ===== Intersection Observer: fade-in animations =====
+  var fadeObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  },{threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.fade-in').forEach(function(el){fadeObserver.observe(el)});
 
-// Animate hero counters
-document.querySelectorAll('.hero-stat .val').forEach(el=>{
-const t=parseFloat(el.dataset.target),p=el.dataset.prefix||'',s=el.dataset.suffix||'',dur=2000,start=Date.now();
-function up(){const e=Date.now()-start,pr=Math.min(e/dur,1),ea=1-Math.pow(1-pr,3),c=t*ea;
-if(t>100)el.textContent=p+Math.floor(c).toLocaleString()+s;
-else el.textContent=p+c.toFixed(1)+s;
-if(pr<1)requestAnimationFrame(up)}up()});
+  // ===== Animated number counters =====
+  function animateCounter(el){
+    var target = parseInt(el.getAttribute('data-target'),10);
+    var fmt = el.getAttribute('data-format');
+    var duration = 2000;
+    var start = performance.now();
+    function update(now){
+      var elapsed = now - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.round(eased * target);
+      if(fmt === 'currency'){
+        el.textContent = '\u00A3' + (current / 1000000).toFixed(1) + 'M';
+      } else {
+        el.textContent = current.toLocaleString('en-US');
+      }
+      if(progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  var counterObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !entry.target.getAttribute('data-done')){
+        entry.target.setAttribute('data-done','1');
+        animateCounter(entry.target);
+      }
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('.counter').forEach(function(el){counterObserver.observe(el)});
+
+  // ===== Animate metric bars in comparison table =====
+  var compTable = document.getElementById('compTable');
+  if(compTable){
+    var barTableObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && !entry.target.getAttribute('data-done')){
+          entry.target.setAttribute('data-done','1');
+          var bars = entry.target.querySelectorAll('.metric-bar[data-width]');
+          bars.forEach(function(bar,i){
+            setTimeout(function(){bar.style.width = bar.getAttribute('data-width')+'%'},i*60);
+          });
+        }
+      });
+    },{threshold:0.15});
+    barTableObserver.observe(compTable);
+  }
+
+  // ===== Animate bar charts =====
+  var chartObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !entry.target.getAttribute('data-done')){
+        entry.target.setAttribute('data-done','1');
+        var bars = entry.target.querySelectorAll('.bar[data-height]');
+        bars.forEach(function(bar,i){
+          setTimeout(function(){bar.style.height = bar.getAttribute('data-height')+'%'},i*100);
+        });
+      }
+    });
+  },{threshold:0.2});
+  document.querySelectorAll('.bar-chart').forEach(function(el){chartObserver.observe(el)});
+
+  // ===== Animate Pareto SVG bars =====
+  var paretoChart = document.getElementById('paretoChart');
+  if(paretoChart){
+    var paretoObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && !entry.target.getAttribute('data-done')){
+          entry.target.setAttribute('data-done','1');
+          var rects = entry.target.querySelectorAll('.pareto-rect');
+          rects.forEach(function(rect,i){
+            var h = parseInt(rect.getAttribute('data-h'),10);
+            setTimeout(function(){
+              rect.style.transition = 'all 0.8s ease';
+              rect.setAttribute('height', h);
+              rect.setAttribute('y', 130 - h);
+            }, i * 100);
+          });
+        }
+      });
+    },{threshold:0.25});
+    paretoObserver.observe(paretoChart);
+  }
+})();
 </script>
 </body>
 </html>
