@@ -1,0 +1,103 @@
+{
+  "raw_rows": 541909,
+  "clean_rows": 397884,
+  "removed_rows": 144025,
+  "total_customers": 4338,
+  "countries": 37,
+  "total_revenue": 8911407.9,
+  "date_start": "2010-12-01",
+  "date_end": "2011-12-09",
+  "rfm_segments": {
+    "At Risk": {
+      "count": 504,
+      "pct": 11.6,
+      "avg_recency": 207.0,
+      "avg_frequency": 1.0,
+      "avg_monetary": 258.0,
+      "total_revenue": 130159.0
+    },
+    "Champions": {
+      "count": 1679,
+      "pct": 38.7,
+      "avg_recency": 26.0,
+      "avg_frequency": 8.0,
+      "avg_monetary": 4411.0,
+      "total_revenue": 7406560.0
+    },
+    "Lost": {
+      "count": 303,
+      "pct": 7.0,
+      "avg_recency": 268.0,
+      "avg_frequency": 1.0,
+      "avg_monetary": 163.0,
+      "total_revenue": 49455.0
+    },
+    "Loyal": {
+      "count": 432,
+      "pct": 10.0,
+      "avg_recency": 61.0,
+      "avg_frequency": 3.0,
+      "avg_monetary": 1136.0,
+      "total_revenue": 490916.0
+    },
+    "Need Attention": {
+      "count": 484,
+      "pct": 11.2,
+      "avg_recency": 135.0,
+      "avg_frequency": 1.0,
+      "avg_monetary": 372.0,
+      "total_revenue": 179993.0
+    },
+    "Potential Loyalists": {
+      "count": 432,
+      "pct": 10.0,
+      "avg_recency": 78.0,
+      "avg_frequency": 2.0,
+      "avg_monetary": 738.0,
+      "total_revenue": 318619.0
+    },
+    "Promising": {
+      "count": 504,
+      "pct": 11.6,
+      "avg_recency": 95.0,
+      "avg_frequency": 2.0,
+      "avg_monetary": 666.0,
+      "total_revenue": 335706.0
+    }
+  },
+  "kmeans_clusters": {
+    "Churned / Lost": {
+      "count": 1840,
+      "pct": 42.4,
+      "avg_recency": 167.0,
+      "avg_frequency": 1.0,
+      "avg_monetary": 400.0
+    },
+    "Best Customers": {
+      "count": 682,
+      "pct": 15.7,
+      "avg_recency": 16.0,
+      "avg_frequency": 14.0,
+      "avg_monetary": 8895.0
+    },
+    "Average Customers": {
+      "count": 1816,
+      "pct": 41.9,
+      "avg_recency": 46.0,
+      "avg_frequency": 4.0,
+      "avg_monetary": 1162.0
+    }
+  },
+  "elbow_sse": {
+    "1": 13014.0,
+    "2": 6751.48,
+    "3": 5084.64,
+    "4": 4135.36,
+    "5": 3304.03,
+    "6": 2698.9,
+    "7": 2321.63,
+    "8": 2031.92,
+    "9": 1870.84,
+    "10": 1730.51
+  }
+}
